@@ -1,0 +1,38 @@
+{
+  "name": "duet",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "bun test",
+    "db:setup": "bun scripts/setup.ts",
+    "db:seed": "bun scripts/seed.ts",
+    "db:secret": "bun scripts/secret.ts",
+    "keys": "bun scripts/keys.ts"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@tabler/icons-react": "^3.53.0",
+    "motion": "^14.14.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "web-push": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/node": "24",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/web-push": "^3.6.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9"
+  }
+}
