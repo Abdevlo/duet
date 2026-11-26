@@ -1,4 +1,4 @@
-/** Slices the five-expression sticker sheet into one image per mood (1 rough ... 5 radiant). Run: node scripts/moods.mjs */
+/** Slices the five-expression sticker sheets into one image per mood (1 rough ... 5 radiant). Run: node scripts/moods.mjs */
 import sharp from "sharp";
 import { cutout } from "./cutout.mjs";
 
@@ -16,4 +16,15 @@ for (let i = 0; i < 5; i++) {
   const padLeft = Math.max(0, left - (centres[i] - wide / 2)) | 0;
   const framed = await sharp(face).extend({ left: padLeft, right: Math.max(0, wide - padLeft - (right - left)), background: "#0000" }).toBuffer();
   await sharp(framed).resize({ width: 520 }).png({ compressionLevel: 9 }).toFile(`public/icon-mood-her-${i + 1}.png`);
+}
+
+// His sheet is already transparent. Columns are cut between the stickers, then centred on each face.
+const runs = [[17, 298], [333, 582], [634, 874], [908, 1182], [1195, 1500]];
+const faces = [162, 460, 753, 1049, 1346];
+for (let i = 0; i < 5; i++) {
+  const [left, right] = runs[i];
+  const input = await sharp("scripts/assets/mood-him-source.png").extract({ left, top: 42, width: right - left, height: 370 }).toBuffer();
+  await sharp({ create: { width: 320, height: 370, channels: 4, background: "#0000" } })
+    .composite([{ input, left: 160 - (faces[i] - left), top: 0 }])
+    .png({ compressionLevel: 9 }).toFile(`public/icon-mood-him-${i + 1}.png`);
 }
