@@ -11,7 +11,7 @@ import { CRAVINGS, FLOW, MOOD_TIMES, SUPPORT_NEEDS, SUPPORT_OFFERS, SYMPTOMS, ty
 import type { Checkin, CheckinData } from "@/lib/types";
 import { MoodFace } from "@/components/ui/mood-face";
 import { PrivateBadge } from "./fields";
-import { Sky } from "./sky";
+import { setThemeOverride } from "@/components/shell/time-theme";
 
 type Values = CheckinData & { energy?: number; note?: string; privateNote?: string };
 export type HerContext = {
@@ -63,10 +63,10 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
   const part = MOOD_TIMES[time].id;
   const morning = part === "morning";
   const wasLogged = loggedAtStart[part] !== undefined;
-  // Themes the whole screen (see globals.css) while the check-in is open.
+  // The whole app follows the clock; here it follows the chosen tab.
   useEffect(() => {
-    document.documentElement.dataset.part = part;
-    return () => { delete document.documentElement.dataset.part; };
+    setThemeOverride(part);
+    return () => setThemeOverride(null);
   }, [part]);
   const [view, setView] = useState<"form" | "saved" | "recap">("form");
   const [countdown, setCountdown] = useState(0); // restarts the "moving on" bar
@@ -206,7 +206,7 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
       body: (
         <div className="space-y-6">
           {herContext && (
-            <aside className="w-full rounded-3xl p-4 text-center text-ink [--color-ink:#2d1b36] [--color-muted:#7d6b85] [--color-paper:#fff]" style={{ background: herContext.phase?.soft ?? "var(--color-lilac)" }}>
+            <aside className="w-full rounded-3xl p-4 text-center" style={{ background: herContext.phase?.soft ?? "var(--color-lilac)" }}>
               <p className="font-semibold">
                 {herContext.phase ? `${partner}: ${herContext.phase.label}${herContext.cycleDay ? `, day ${herContext.cycleDay}` : ""}` : "No cycle estimate yet"}
               </p>
@@ -277,8 +277,6 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
   };
 
   const tabs = (
-    <>
-    <Sky key={part} part={part} />
     <div role="radiogroup" aria-label="Which check-in" className="mb-4 flex justify-center gap-3">
       {MOOD_TIMES.map((t, i) => {
         const PartIcon = t.id === "morning" ? IconSunHigh : IconMoonStars;
@@ -294,7 +292,6 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
         );
       })}
     </div>
-    </>
   );
 
   if (view !== "form") {

@@ -8,7 +8,7 @@ const SHOOTING = [{ top: 8, left: 70, delay: 1 }, { top: 22, left: 95, delay: 4.
 const WIND = [{ top: 17, delay: 0, time: 9 }, { top: 44, delay: 3.5, time: 11 }, { top: 72, delay: 6, time: 10 }];
 const CLOUDS = [{ top: 11, delay: -8, time: 55, scale: 1 }, { top: 33, delay: -34, time: 70, scale: 0.7 }, { top: 66, delay: -20, time: 62, scale: 0.85 }];
 
-/** Decorative sky behind the check-in: sun and clouds by day, moon and shooting stars by night, wind in both. */
+/** Decorative sky behind every screen: sun and clouds by day, moon and shooting stars by night, wind in both. */
 export function Sky({ part }: { part: "morning" | "night" }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);

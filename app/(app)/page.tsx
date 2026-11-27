@@ -1,4 +1,5 @@
 import { DailyActivity } from "@/components/dashboard/activity";
+import { Clock } from "@/components/dashboard/clock";
 import { currentCycle } from "@/components/dashboard/cycle-days";
 import { CycleRing } from "@/components/dashboard/cycle-ring";
 import { Encourage } from "@/components/dashboard/encourage";
@@ -49,6 +50,7 @@ export default async function Dashboard() {
         title={`Hi, ${me.name}`}
         action={<div className="flex shrink-0 -space-x-3"><Avatar user={publicUser(me)} /><Avatar user={publicUser(partner)} /></div>}
       />
+      <Clock />
       {note && <NotePreview note={note} unread={unread} partnerName={partner.name} />}
       <CycleRing model={model} periods={plainPeriods} role={me.role} herName={her.name} />
       {cycle && <PhaseTimeline segments={cycle.segments} length={cycle.days.length} todayDay={Math.min(model.cycleDay!, cycle.days.length)} />}

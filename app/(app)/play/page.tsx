@@ -53,7 +53,7 @@ export default async function PlayPage() {
         </div>
 
         <Link href="/play/date-night" className="animate-rise group flex items-center gap-4 rounded-4xl bg-gradient-to-r from-peach via-sun to-lilac p-5 transition active:scale-[0.98] sm:p-6">
-          <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-white text-3xl transition duration-700 group-hover:rotate-180"
+          <span aria-hidden className="grid size-16 shrink-0 place-items-center rounded-full border-4 border-white text-3xl text-[#3b1f4a] transition duration-700 group-hover:rotate-180"
             style={{ background: "conic-gradient(#ffd9c7 0 25%, #ece5fa 0 50%, #dcf3ec 0 75%, #fdf0d5 0)" }}><Glyph name="🎡" /></span>
           <span className="min-w-0 flex-1">
             <span className="font-display block text-sm">Date night wheel</span>

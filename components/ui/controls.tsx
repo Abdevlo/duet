@@ -111,7 +111,7 @@ export function Switch({ checked, onChange, label, hint, disabled }: { checked: 
         {hint && <span className="block text-sm text-muted">{hint}</span>}
       </span>
       <span className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 transition ${checked ? "justify-end bg-accent" : "justify-start bg-ink/15"}`}>
-        <motion.span layout className="block size-5 rounded-full bg-white" />
+        <motion.span layout className="block size-5 rounded-full bg-[#fff]" />
       </span>
     </button>
   );

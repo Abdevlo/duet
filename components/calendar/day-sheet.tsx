@@ -40,7 +40,7 @@ export function DaySheet({ date, today, periods, model, log, isHer, herName, det
 
   return (
     <div className="space-y-6 pb-2">
-      <div className="relative overflow-hidden rounded-4xl p-5" style={{ background: phase?.soft ?? "#f6eef1" }}>
+      <div className="relative overflow-hidden rounded-4xl p-5" style={{ background: phase?.soft ?? "var(--color-cream)" }}>
         <span aria-hidden className="absolute -top-10 -right-8 size-32 rounded-full opacity-20" style={{ background: phase?.color ?? "#7d6b85" }} />
         <div className="relative flex items-center gap-4">
           <div className="grid size-16 shrink-0 place-items-center rounded-full bg-white text-center">

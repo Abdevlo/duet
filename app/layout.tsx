@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DynaPuff, Outfit } from "next/font/google";
+import { TimeTheme } from "@/components/shell/time-theme";
 import { Providers } from "@/components/ui/providers";
 import "./globals.css";
 
@@ -17,8 +18,13 @@ export const viewport: Viewport = { themeColor: "#f5f0f2", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${dynapuff.variable}`}>
+    <html lang="en" className={`${outfit.variable} ${dynapuff.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Sets the time-of-day theme before the first paint, so night never flashes light. */}
+        <script dangerouslySetInnerHTML={{ __html: "var h=new Date().getHours();document.documentElement.dataset.part=h>=17||h<5?'night':'morning'" }} />
+      </head>
       <body>
+        <TimeTheme />
         <Providers>{children}</Providers>
       </body>
     </html>

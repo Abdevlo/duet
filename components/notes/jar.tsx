@@ -32,7 +32,7 @@ export function AppreciationJar({ notes, onAdd }: { notes: JarNote[]; onAdd: () 
         aria-label={notes.length ? "Draw a note from the jar" : "Add the first thank you"} className="my-3 origin-bottom">
         <svg viewBox="0 0 120 136" width="140" height="158" aria-hidden>
           <rect x="30" y="4" width="60" height="16" rx="6" fill="var(--accent)" />
-          <path d="M34 20h52v8q22 8 22 28v54q0 22-22 22H34q-22 0-22-22V56q0-20 22-28z" fill="#fff" stroke="var(--color-line)" strokeWidth="3" />
+          <path d="M34 20h52v8q22 8 22 28v54q0 22-22 22H34q-22 0-22-22V56q0-20 22-28z" fill="var(--color-paper)" stroke="var(--color-line)" strokeWidth="3" />
           {SLIPS.slice(0, notes.length).map(([x, y, r, fill], i) => (
             <g key={i} transform={`translate(${x} ${y + 8}) rotate(${r})`}>
               <rect x="-13" y="-8" width="26" height="16" rx="3" fill={fill} />

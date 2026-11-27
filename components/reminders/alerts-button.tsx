@@ -12,7 +12,7 @@ export function AlertsButton() {
   if (!ask) return null;
   return (
     <div className="flex items-center gap-3 rounded-4xl bg-lilac p-4">
-      <IconBellRinging aria-hidden className="shrink-0 text-plum" />
+      <IconBellRinging aria-hidden className="shrink-0 text-accent" />
       <p className="flex-1 text-sm font-medium">Get an alert when a reminder is due while Duet is open.</p>
       <Button size="sm" onClick={async () => {
         const result = await Notification.requestPermission();

@@ -71,7 +71,7 @@ export const PHASES: Record<Phase, {
   support: { id: string; title: string; detail: string; emoji: string }[];
 }> = {
   menstrual: {
-    label: "Menstrual", color: "#e5586d", soft: "#fde3e6",
+    label: "Menstrual", color: "#e5586d", soft: "var(--soft-menstrual, #fde3e6)",
     blurb: "A time to slow down and be gentle.",
     forHer: "Rest is productive today. Warmth, hydration and iron-rich food can help.",
     forHim: "She may be low on energy or in pain. Comfort beats grand gestures.",
@@ -83,7 +83,7 @@ export const PHASES: Record<Phase, {
     ],
   },
   follicular: {
-    label: "Follicular", color: "#3fae92", soft: "#dcf3ec",
+    label: "Follicular", color: "#3fae92", soft: "var(--soft-follicular, #dcf3ec)",
     blurb: "Energy is often on the rise.",
     forHer: "A good window for new things, harder workouts and big plans.",
     forHim: "Often a bright, curious stretch. Say yes to trying something new.",
@@ -95,7 +95,7 @@ export const PHASES: Record<Phase, {
     ],
   },
   ovulatory: {
-    label: "Fertile window", color: "#e69b28", soft: "#fdf0d5",
+    label: "Fertile window", color: "#e69b28", soft: "var(--soft-ovulatory, #fdf0d5)",
     blurb: "Estimated fertile days. Estimates are not contraception.",
     forHer: "Many people feel social and confident around now.",
     forHim: "A lovely time for quality time and honest compliments.",
@@ -107,7 +107,7 @@ export const PHASES: Record<Phase, {
     ],
   },
   luteal: {
-    label: "Luteal", color: "#8f6fd1", soft: "#ece5fa",
+    label: "Luteal", color: "#8f6fd1", soft: "var(--soft-luteal, #ece5fa)",
     blurb: "A steadier, more inward stretch.",
     forHer: "Regular meals and sleep can soften what comes next.",
     forHim: "Keep things calm and dependable. Small help goes far.",
@@ -119,7 +119,7 @@ export const PHASES: Record<Phase, {
     ],
   },
   pms: {
-    label: "PMS window", color: "#b04a8b", soft: "#f6e0ef",
+    label: "PMS window", color: "#b04a8b", soft: "var(--soft-pms, #f6e0ef)",
     blurb: "Feelings can run closer to the surface.",
     forHer: "Be kind to yourself. Cravings and big feelings are common.",
     forHim: "Lead with patience. Listen before you try to fix.",

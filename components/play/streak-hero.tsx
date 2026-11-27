@@ -46,7 +46,7 @@ export function StreakHero({ streaks, me, partner }: { streaks: Awaited<ReturnTy
             <span className="flex items-center gap-1"><span className="size-2 rounded-full bg-amber-300" />{partner.name}</span>
           </p>
           {!today.mine && (
-            <Link href="/checkin" className="neu mt-3 flex h-11 items-center justify-center rounded-full bg-cream px-5 font-medium text-plum transition active:scale-95">
+            <Link href="/checkin" className="neu mt-3 flex h-11 items-center justify-center rounded-full bg-cream px-5 font-medium text-ink transition active:scale-95">
               Check in to keep it glowing
             </Link>
           )}

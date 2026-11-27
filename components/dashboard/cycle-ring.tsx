@@ -144,7 +144,7 @@ export function CycleRing({ model, periods, role, herName }: { model: CycleModel
             <g aria-hidden>
               <circle cx={tx} cy={ty} r={5} fill="var(--color-ink)" />
             </g>
-            <motion.circle r={17} fill="#fff" stroke={phase?.color ?? "var(--color-muted)"} strokeWidth={6}
+            <motion.circle r={17} fill="var(--color-paper)" stroke={phase?.color ?? "var(--color-muted)"} strokeWidth={6}
               initial={false} animate={{ cx: sx, cy: sy }} transition={{ type: "spring", damping: 30, stiffness: 420 }} />
             <text x={sx} y={sy + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--color-ink)" pointerEvents="none">{selected}</text>
           </svg>

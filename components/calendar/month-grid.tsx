@@ -113,7 +113,7 @@ export function MonthGrid({ today, periods, model, weekStartsMonday, herDays, hi
                       )}
                       <span className="relative grid h-9 w-full place-items-center sm:h-11">
                         <span className={`grid size-8 place-items-center rounded-full text-sm font-medium tabular-nums transition group-hover:scale-110 group-active:scale-90 sm:size-9 ${
-                          isToday ? "bg-ink font-semibold text-white" : band === "logged" ? "text-white" : band ? "" : "group-hover:bg-ink/5"
+                          isToday ? "bg-ink font-semibold text-cream" : band === "logged" ? "text-white" : band ? "" : "group-hover:bg-ink/5"
                         } ${info.ovulation ? "border-2 border-[#e69b28]" : ""}`}>
                           {Number(date.slice(8))}
                         </span>
