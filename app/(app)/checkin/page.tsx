@@ -4,10 +4,10 @@ import { CheckinFlow, type HerContext } from "@/components/checkin/checkin-flow"
 import { DailyRecap } from "@/components/checkin/daily-recap";
 import { DateStrip } from "@/components/checkin/date-strip";
 import { PageHeader } from "@/components/ui/display";
-import { PHASES } from "@/lib/constants";
+import { moodTimeAt, PHASES } from "@/lib/constants";
 import { dayInfo } from "@/lib/cycle";
 import { getCheckins, getContext, getCycle } from "@/lib/data";
-import { addDays, isISODate, relativeDay } from "@/lib/dates";
+import { addDays, isISODate, relativeDay, timeIn } from "@/lib/dates";
 import { publicUser } from "@/lib/users";
 
 export const metadata: Metadata = { title: "Check-in" };
@@ -42,7 +42,7 @@ export default async function CheckinPage({ searchParams }: { searchParams: Prom
     <>
       <PageHeader eyebrow={dayLabel} title="Check in" />
       <DateStrip today={today} selected={date} done={checkins.filter((c) => c.userId === me.id).map((c) => c.date)} />
-      <CheckinFlow key={date} date={date} dayLabel={dayLabel} role={me.role} partner={partner.name}
+      <CheckinFlow key={date} date={date} dayLabel={dayLabel} now={date === today ? moodTimeAt(Number(timeIn(me.prefs.timezone).slice(0, 2))) : null} role={me.role} partner={partner.name}
         shareDetails={me.prefs.shareDetails} shareNotes={me.prefs.shareNotes} existing={mine} herContext={herContext}
         recap={<DailyRecap mine={{ user: publicUser(me), checkin: mine }} theirs={{ user: publicUser(partner), checkin: theirs }} />} />
     </>

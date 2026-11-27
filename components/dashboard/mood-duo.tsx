@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MoodFace } from "@/components/ui/mood-face";
+import { MoodFace, MoodTimes } from "@/components/ui/mood-face";
 import { MOODS } from "@/lib/constants";
 import { addDays, formatDate } from "@/lib/dates";
 import type { Checkin, PublicUser } from "@/lib/types";
@@ -28,6 +28,7 @@ export function MoodDuo({ people, checkins, today, meId }: { people: PublicUser[
                 </div>
                 {user.id === meId && !mood && <Link href="/checkin" className="neu rounded-full bg-cream px-4 py-2 text-sm font-semibold transition active:scale-95">Add</Link>}
               </div>
+              <div className="mt-2"><MoodTimes who={user.role} moods={find(user.id, today)?.data.moods} /></div>
               <ol className="mt-2 grid grid-cols-7 gap-1" aria-label={`${user.name}, past 7 days`}>
                 {days.map((d) => (
                   <li key={d} className="flex flex-col items-center gap-1">

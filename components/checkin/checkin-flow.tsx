@@ -7,11 +7,12 @@ import { useEffect, useRef, useState } from "react";
 import { saveCheckin } from "@/app/(app)/checkin/actions";
 import { Button, ChipSelect, MoodPicker, Scale, Slider } from "@/components/ui/controls";
 import { useAction, useToast } from "@/components/ui/providers";
-import { CRAVINGS, FLOW, SUPPORT_NEEDS, SUPPORT_OFFERS, SYMPTOMS, type Role } from "@/lib/constants";
+import { CRAVINGS, FLOW, MOOD_TIMES, SUPPORT_NEEDS, SUPPORT_OFFERS, SYMPTOMS, type Role } from "@/lib/constants";
 import type { Checkin, CheckinData } from "@/lib/types";
+import { MoodFace } from "@/components/ui/mood-face";
 import { PrivateBadge } from "./fields";
 
-type Values = CheckinData & { mood?: number; energy?: number; note?: string; privateNote?: string };
+type Values = CheckinData & { energy?: number; note?: string; privateNote?: string };
 export type HerContext = {
   phase: { label: string; color: string; soft: string; tip: string } | null;
   cycleDay: number | null;
@@ -21,6 +22,8 @@ export type HerContext = {
 type Props = {
   date: string;
   dayLabel: string;
+  /** Index into MOOD_TIMES of the current time of day, or null when logging a past day. */
+  now: number | null;
   role: Role;
   partner: string;
   shareDetails: boolean;
@@ -42,18 +45,20 @@ const AFTER_PICKS = 2500;
 
 function initialValues(c: Checkin | null): Values {
   if (!c) return {};
-  return { ...c.data, mood: c.mood ?? undefined, energy: c.energy ?? undefined, note: c.note, privateNote: c.privateNote };
+  return { ...c.data, energy: c.energy ?? undefined, note: c.note, privateNote: c.privateNote };
 }
 
 type Question = { id: string; ask: string; shared: boolean; body: React.ReactNode };
 
-export function CheckinFlow({ date, dayLabel, role, partner, shareDetails, shareNotes, existing, herContext, recap }: Props) {
+export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, shareNotes, existing, herContext, recap }: Props) {
   const [values, setValues] = useState<Values>(() => initialValues(existing));
   const latest = useRef(values);
   const dirty = useRef(new Set<keyof Values>());
   // Remembered from first render: saving as you go must not make the banner pop in halfway through.
   const [wasLogged] = useState(!!existing);
   const [[step, direction], setStep] = useState<[number, number]>([0, 1]);
+  // Today opens on the current time of day; a past day on the first one still empty.
+  const [time, setTime] = useState(() => now ?? Math.max(0, MOOD_TIMES.findIndex((t) => existing?.data.moods?.[t.id] === undefined)));
   const [view, setView] = useState<"form" | "saved" | "recap">("form");
   const [countdown, setCountdown] = useState(0); // restarts the "moving on" bar
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -87,8 +92,8 @@ export function CheckinFlow({ date, dayLabel, role, partner, shareDetails, share
     if (!dirty.current.size) return onDone?.();
     const sent = [...dirty.current];
     dirty.current.clear();
-    const { mood, energy, note, privateNote, ...data } = Object.fromEntries(sent.map((k) => [k, latest.current[k]])) as Values;
-    run(() => saveCheckin({ date, mood, energy, note, privateNote, data }), {
+    const { energy, note, privateNote, ...data } = Object.fromEntries(sent.map((k) => [k, latest.current[k]])) as Values;
+    run(() => saveCheckin({ date, energy, note, privateNote, data }), {
       onSuccess: onDone,
       onError: () => sent.forEach((k) => dirty.current.add(k)),
     });
@@ -129,6 +134,11 @@ export function CheckinFlow({ date, dayLabel, role, partner, shareDetails, share
       <p className="mt-2 text-sm text-muted">Press enter when you&apos;re done</p>
     </div>
   );
+
+  const slot = MOOD_TIMES[time];
+  const moodQuestion = now === null ? `How was your ${slot.label.toLowerCase()}?` : time === now
+    ? ["How is your morning going?", "How is your afternoon going?", "How is your night going?"][time]
+    : `How was your ${slot.label.toLowerCase()}?`;
 
   const herQuestions: Question[] = [
     {
@@ -196,8 +206,25 @@ export function CheckinFlow({ date, dayLabel, role, partner, shareDetails, share
 
   const questions: Question[] = [
     {
-      id: "mood", ask: "How are you feeling today?", shared: true,
-      body: <MoodPicker large who={role} value={values.mood ?? null} onChange={(v) => set("mood", v, AFTER_CHOICE)} />,
+      id: "mood", ask: moodQuestion, shared: true,
+      body: (
+        <div className="space-y-4">
+          <div role="radiogroup" aria-label="Time of day" className="flex justify-center gap-2">
+            {MOOD_TIMES.map((t, i) => {
+              const logged = values.moods?.[t.id];
+              return (
+                <button key={t.id} type="button" role="radio" aria-checked={time === i} disabled={now !== null && i > now} onClick={() => { stop(); setTime(i); }}
+                  className={`neu flex items-center gap-1.5 rounded-full border-2 px-3 py-2 text-sm font-medium transition-colors disabled:opacity-40 ${time === i ? "border-accent bg-accent/10" : "border-transparent bg-cream"}`}>
+                  {logged !== undefined && <MoodFace who={role} value={logged} size={24} />}
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+          <MoodPicker key={slot.id} large who={role} label={`${slot.label} mood`} value={values.moods?.[slot.id] ?? null}
+            onChange={(v) => set("moods", { ...latest.current.moods, [slot.id]: v }, AFTER_CHOICE)} />
+        </div>
+      ),
     },
     { id: "energy", ask: "How's your energy?", shared: true, body: choices("energy", "Energy", ENERGY) },
     ...(role === "her" ? herQuestions : hisQuestions),

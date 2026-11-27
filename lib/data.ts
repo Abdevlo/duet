@@ -43,7 +43,7 @@ function redact(r: CheckinRow, viewer: User, author: User): Checkin {
   try { data = JSON.parse(r.data); } catch { /* ignore corrupt rows */ }
   if (!mine && !author.prefs.shareDetails) {
     // Support needs / offers are meant for the partner, so they stay visible.
-    data = { needs: data.needs, offers: data.offers, supportText: data.supportText };
+    data = { moods: data.moods, needs: data.needs, offers: data.offers, supportText: data.supportText };
   }
   return {
     userId: r.user_id, date: r.date, mood: r.mood, energy: r.energy, data,

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { IconSend } from "@tabler/icons-react";
 import { Avatar } from "@/components/ui/display";
-import { MoodFace } from "@/components/ui/mood-face";
+import { MoodFace, MoodTimes } from "@/components/ui/mood-face";
 import { MOODS } from "@/lib/constants";
 import type { Checkin, PublicUser } from "@/lib/types";
 import { CheckinDetails } from "./checkin-details";
@@ -21,6 +21,7 @@ function Card({ side, name }: { side: Side; name: string }) {
         </div>
         <MoodFace who={user.role} value={checkin?.mood} size={52} />
       </header>
+      <MoodTimes who={user.role} moods={checkin?.data.moods} />
       {checkin && <CheckinDetails checkin={checkin} />}
     </article>
   );

@@ -1,4 +1,4 @@
-import type { Accent, Role } from "./constants";
+import type { Accent, MoodTime, Role } from "./constants";
 
 export type Prefs = {
   accent: Accent;
@@ -24,6 +24,7 @@ export type User = { id: number; role: Role; username: string; name: string; pre
 export type PublicUser = { id: number; role: Role; name: string };
 
 export type CheckinData = {
+  moods?: Partial<Record<MoodTime, number>>; // 1-5 each; Checkin.mood is their rounded average
   symptoms?: string[];
   flow?: number; // 0-4 (her)
   pain?: number; // 0-10 (her)
