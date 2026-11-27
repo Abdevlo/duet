@@ -10,11 +10,11 @@ export function MoodFace({ value, who, size = 40, className = "" }: { value: num
   );
 }
 
-/** Morning, afternoon and night side by side. Renders nothing until one of them is logged. */
+/** Morning and night side by side. Renders nothing until one of them is logged. */
 export function MoodTimes({ moods, who }: { moods: CheckinData["moods"]; who: Role }) {
   if (!moods) return null;
   return (
-    <ul className="grid grid-cols-3 gap-2">
+    <ul className="grid grid-cols-2 gap-2">
       {MOOD_TIMES.map((t) => (
         <li key={t.id} className="flex flex-col items-center gap-1">
           <MoodFace who={who} value={moods[t.id]} size={40} />

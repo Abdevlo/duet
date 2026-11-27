@@ -12,12 +12,11 @@ export const MOODS = [
 
 export const MOOD_TIMES = [
   { id: "morning", label: "Morning" },
-  { id: "afternoon", label: "Afternoon" },
   { id: "night", label: "Night" },
 ] as const;
 export type MoodTime = (typeof MOOD_TIMES)[number]["id"];
 /** Index into MOOD_TIMES for an hour of the day (0-23). */
-export const moodTimeAt = (hour: number) => (hour < 12 ? 0 : hour < 18 ? 1 : 2);
+export const moodTimeAt = (hour: number) => (hour < 17 ? 0 : 1);
 
 export const SYMPTOMS = [
   { id: "cramps", label: "Cramps", emoji: "🌀" },

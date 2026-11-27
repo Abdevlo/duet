@@ -1,7 +1,7 @@
 "use client";
 import { Glyph } from "@/components/ui/glyph";
 import { AnimatePresence, motion, useDragControls } from "motion/react";
-import { IconArrowLeft, IconCheck, IconPencil } from "@tabler/icons-react";
+import { IconArrowLeft, IconCheck, IconMoonStars, IconPencil, IconSunHigh } from "@tabler/icons-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { saveCheckin } from "@/app/(app)/checkin/actions";
@@ -55,10 +55,18 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
   const latest = useRef(values);
   const dirty = useRef(new Set<keyof Values>());
   // Remembered from first render: saving as you go must not make the banner pop in halfway through.
-  const [wasLogged] = useState(!!existing);
+  const [loggedAtStart] = useState(() => existing?.data.moods ?? {});
   const [[step, direction], setStep] = useState<[number, number]>([0, 1]);
   // Today opens on the current time of day; a past day on the first one still empty.
   const [time, setTime] = useState(() => now ?? Math.max(0, MOOD_TIMES.findIndex((t) => existing?.data.moods?.[t.id] === undefined)));
+  const part = MOOD_TIMES[time].id;
+  const morning = part === "morning";
+  const wasLogged = loggedAtStart[part] !== undefined;
+  // Themes the whole screen (see globals.css) while the check-in is open.
+  useEffect(() => {
+    document.documentElement.dataset.part = part;
+    return () => { delete document.documentElement.dataset.part; };
+  }, [part]);
   const [view, setView] = useState<"form" | "saved" | "recap">("form");
   const [countdown, setCountdown] = useState(0); // restarts the "moving on" bar
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -135,14 +143,41 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
     </div>
   );
 
-  const slot = MOOD_TIMES[time];
-  const moodQuestion = now === null ? `How was your ${slot.label.toLowerCase()}?` : time === now
-    ? ["How is your morning going?", "How is your afternoon going?", "How is your night going?"][time]
-    : `How was your ${slot.label.toLowerCase()}?`;
+  const today = now !== null;
 
-  const herQuestions: Question[] = [
+  const mood: Question = {
+    id: "mood", shared: true,
+    ask: morning
+      ? today ? "How are you waking up?" : "How did you wake up?"
+      : today ? "How are you feeling tonight?" : "How did you feel that night?",
+    body: (
+      <MoodPicker large who={role} label={`${MOOD_TIMES[time].label} mood`} value={values.moods?.[part] ?? null}
+        onChange={(v) => set("moods", { ...latest.current.moods, [part]: v }, AFTER_CHOICE)} />
+    ),
+  };
+  const energy: Question = { id: "energy", ask: today ? "How much energy do you have?" : "How much energy did you have?", shared: true, body: choices("energy", "Energy", ENERGY) };
+
+  const herMorning: Question[] = [
+    mood,
+    { id: "sleepHours", ask: today ? "How long did you sleep last night?" : "How long had you slept?", shared: shareDetails, body: slider("sleepHours", 7, { label: "Sleep", max: 14, step: 0.5, unit: (v) => `${v} h` }) },
+    { id: "sleepQuality", ask: "And how well did you sleep?", shared: shareDetails, body: choices("sleepQuality", "Sleep quality", SLEEP) },
+    energy,
     {
-      id: "flow", ask: "Any flow today?", shared: shareDetails,
+      id: "pain", ask: today ? "Any pain this morning?" : "Any pain that day?", shared: shareDetails,
+      body: (
+        <div className="flex flex-col items-center gap-4">
+          {slider("pain", 0, { label: "Pain level", max: 10, step: 1, unit: (v) => `${v}/10` })}
+          <Button variant="ghost" size="sm" aria-pressed={values.pain === 0} onClick={() => set("pain", 0, AFTER_CHOICE)}>No pain</Button>
+        </div>
+      ),
+    },
+    { id: "needs", ask: today ? "What would help you today?" : "What would have helped?", shared: true, body: picks("needs", "Support needs", SUPPORT_NEEDS, "I'm all good") },
+  ];
+
+  const herNight: Question[] = [
+    mood,
+    {
+      id: "flow", ask: today ? "How was your flow today?" : "How was your flow that day?", shared: shareDetails,
       body: (
         <div role="radiogroup" aria-label="Flow" className="grid w-full grid-cols-5 gap-1.5">
           {FLOW.map((label, i) => (
@@ -157,32 +192,20 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
         </div>
       ),
     },
-    {
-      id: "pain", ask: "How much pain are you in?", shared: shareDetails,
-      body: (
-        <div className="flex flex-col items-center gap-4">
-          {slider("pain", 0, { label: "Pain level", max: 10, step: 1, unit: (v) => `${v}/10` })}
-          <Button variant="ghost" size="sm" aria-pressed={values.pain === 0} onClick={() => set("pain", 0, AFTER_CHOICE)}>No pain today</Button>
-        </div>
-      ),
-    },
-    { id: "symptoms", ask: "Anything showing up?", shared: shareDetails, body: picks("symptoms", "Symptoms", SYMPTOMS, "Nothing today") },
-    { id: "sleepHours", ask: "How long did you sleep?", shared: shareDetails, body: slider("sleepHours", 7, { label: "Sleep", max: 14, step: 0.5, unit: (v) => `${v} h` }) },
-    { id: "sleepQuality", ask: "And how well did you sleep?", shared: shareDetails, body: choices("sleepQuality", "Sleep quality", SLEEP) },
-    { id: "cravings", ask: "Craving anything?", shared: shareDetails, body: picks("cravings", "Cravings", CRAVINGS, "No cravings") },
-    { id: "wellbeing", ask: "How are you doing overall?", shared: shareDetails, body: choices("wellbeing", "Wellbeing", WELLBEING) },
-    { id: "needs", ask: "What would help today?", shared: true, body: picks("needs", "Support needs", SUPPORT_NEEDS, "I'm all good") },
+    { id: "symptoms", ask: today ? "Did anything show up today?" : "Did anything show up?", shared: shareDetails, body: picks("symptoms", "Symptoms", SYMPTOMS, "Nothing") },
+    { id: "cravings", ask: today ? "Craving anything tonight?" : "Any cravings?", shared: shareDetails, body: picks("cravings", "Cravings", CRAVINGS, "No cravings") },
+    { id: "wellbeing", ask: today ? "How was your day overall?" : "How was that day overall?", shared: shareDetails, body: choices("wellbeing", "Wellbeing", WELLBEING) },
   ];
 
-  const hisQuestions: Question[] = [
-    { id: "stress", ask: "How stressed are you?", shared: shareDetails, body: choices("stress", "Stress", STRESS) },
-    { id: "relationship", ask: "How are we doing?", shared: shareDetails, body: choices("relationship", "Relationship wellbeing", RELATIONSHIP) },
+  const hisMorning: Question[] = [
+    mood,
+    energy,
     {
-      id: "offers", ask: `How can you show up for ${partner}?`, shared: true,
+      id: "offers", ask: today ? `How can you show up for ${partner} today?` : `How could you show up for ${partner}?`, shared: true,
       body: (
         <div className="space-y-6">
           {herContext && (
-            <aside className="w-full rounded-3xl p-4 text-center" style={{ background: herContext.phase?.soft ?? "var(--color-lilac)" }}>
+            <aside className="w-full rounded-3xl p-4 text-center text-ink [--color-ink:#2d1b36] [--color-muted:#7d6b85] [--color-paper:#fff]" style={{ background: herContext.phase?.soft ?? "var(--color-lilac)" }}>
               <p className="font-semibold">
                 {herContext.phase ? `${partner}: ${herContext.phase.label}${herContext.cycleDay ? `, day ${herContext.cycleDay}` : ""}` : "No cycle estimate yet"}
               </p>
@@ -204,33 +227,20 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
     { id: "supportText", ask: "Want to say it in your own words?", shared: true, body: writing("supportText", "How I can support", "I can pick up dinner tonight", 300) },
   ];
 
-  const questions: Question[] = [
-    {
-      id: "mood", ask: moodQuestion, shared: true,
-      body: (
-        <div className="space-y-4">
-          <div role="radiogroup" aria-label="Time of day" className="flex justify-center gap-2">
-            {MOOD_TIMES.map((t, i) => {
-              const logged = values.moods?.[t.id];
-              return (
-                <button key={t.id} type="button" role="radio" aria-checked={time === i} disabled={now !== null && i > now} onClick={() => { stop(); setTime(i); }}
-                  className={`neu flex items-center gap-1.5 rounded-full border-2 px-3 py-2 text-sm font-medium transition-colors disabled:opacity-40 ${time === i ? "border-accent bg-accent/10" : "border-transparent bg-cream"}`}>
-                  {logged !== undefined && <MoodFace who={role} value={logged} size={24} />}
-                  {t.label}
-                </button>
-              );
-            })}
-          </div>
-          <MoodPicker key={slot.id} large who={role} label={`${slot.label} mood`} value={values.moods?.[slot.id] ?? null}
-            onChange={(v) => set("moods", { ...latest.current.moods, [slot.id]: v }, AFTER_CHOICE)} />
-        </div>
-      ),
-    },
-    { id: "energy", ask: "How's your energy?", shared: true, body: choices("energy", "Energy", ENERGY) },
-    ...(role === "her" ? herQuestions : hisQuestions),
-    { id: "note", ask: "Anything worth remembering?", shared: shareNotes, body: writing("note", "Note for the day", "A little moment from today", 1000) },
-    { id: "privateNote", ask: "Anything just for you?", shared: false, body: writing("privateNote", "Private note", "Never shown on your partner's screens", 1000) },
+  const hisNight: Question[] = [
+    mood,
+    { id: "stress", ask: today ? "How stressful was today?" : "How stressful was that day?", shared: shareDetails, body: choices("stress", "Stress", STRESS) },
+    { id: "relationship", ask: today ? "How were we today?" : "How were we that day?", shared: shareDetails, body: choices("relationship", "Relationship wellbeing", RELATIONSHIP) },
   ];
+
+  const reflections: Question[] = [
+    { id: "note", ask: today ? "What do you want to remember from today?" : "Anything worth remembering?", shared: shareNotes, body: writing("note", "Note for the day", "A little moment from today", 1000) },
+    { id: "privateNote", ask: "Anything just for you before you sleep?", shared: false, body: writing("privateNote", "Private note", "Never shown on your partner's screens", 1000) },
+  ];
+
+  const questions: Question[] = morning
+    ? role === "her" ? herMorning : hisMorning
+    : [...(role === "her" ? herNight : hisNight), ...reflections];
 
   const current = questions[step];
 
@@ -256,10 +266,38 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
     });
   };
 
+  const switchTo = (i: number) => {
+    if (i === time) return;
+    stop();
+    save();
+    setTime(i);
+    setStep([0, 1]);
+    setView("form");
+  };
+
+  const tabs = (
+    <div role="radiogroup" aria-label="Which check-in" className="mb-4 flex justify-center gap-3">
+      {MOOD_TIMES.map((t, i) => {
+        const PartIcon = t.id === "morning" ? IconSunHigh : IconMoonStars;
+        const logged = values.moods?.[t.id];
+        const locked = now !== null && i > now;
+        return (
+          <button key={t.id} type="button" role="radio" aria-checked={time === i} disabled={locked} onClick={() => switchTo(i)}
+            className={`neu flex items-center gap-2 rounded-full border-2 px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-40 ${time === i ? "border-accent bg-accent/10" : "border-transparent bg-paper"}`}>
+            <PartIcon size={20} aria-hidden />
+            {t.label}
+            {logged !== undefined && <MoodFace who={role} value={logged} size={24} />}
+          </button>
+        );
+      })}
+    </div>
+  );
+
   if (view !== "form") {
     return (
       <div className="space-y-4">
-        {view === "saved" ? <Celebration dayLabel={dayLabel} /> : <h2 className="text-base">{dayLabel} recap</h2>}
+        {tabs}
+        {view === "saved" ? <Celebration dayLabel={dayLabel} morning={morning} /> : <h2 className="text-base">{dayLabel} recap</h2>}
         <div className="animate-rise">{recap}</div>
         <div className="flex flex-wrap justify-center gap-2">
           <Button variant="soft" onClick={() => { setStep([0, 1]); setView("form"); }}><IconPencil size={16} aria-hidden /> Edit check-in</Button>
@@ -271,6 +309,8 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
 
   return (
     <div className="w-full">
+      {tabs}
+      {now === 0 && <p className="-mt-2 mb-4 text-center text-xs text-muted">The night check-in opens at 5 pm.</p>}
       {wasLogged && (
         <button type="button" onClick={() => { stop(); save(); setView("recap"); }} className="neu mb-3 flex w-full items-center justify-between gap-3 rounded-full bg-cream px-5 py-3 text-sm font-medium transition active:scale-[0.98]">
           <span className="flex items-center gap-2"><IconCheck size={16} aria-hidden /> Already logged. You can edit below.</span>
@@ -296,7 +336,7 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
 
       <div className="-mx-4 overflow-x-clip px-4">
         <AnimatePresence mode="wait" initial={false} custom={direction}>
-          <motion.div key={current.id} custom={direction}
+          <motion.div key={`${part}-${current.id}`} custom={direction}
             variants={{
               enter: (d: number) => ({ opacity: 0, x: d * 80 }),
               center: { opacity: 1, x: 0 },
@@ -351,7 +391,7 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
 
 const CONFETTI = ["💖", "✨", "🌷", "💫", "🎉", "💞", "🌟", "🫶"];
 
-function Celebration({ dayLabel }: { dayLabel: string }) {
+function Celebration({ dayLabel, morning }: { dayLabel: string; morning: boolean }) {
   return (
     <div role="status" className="relative flex flex-col items-center py-6 text-center">
       {Array.from({ length: 16 }, (_, i) => {
@@ -370,7 +410,7 @@ function Celebration({ dayLabel }: { dayLabel: string }) {
         className="grid size-24 place-items-center rounded-full bg-accent text-white">
         <IconCheck size={46} stroke={3} />
       </motion.span>
-      <h2 className="mt-4 text-lg">Checked in</h2>
+      <h2 className="mt-4 text-lg">{morning ? "Have a lovely day" : "Sleep well"}</h2>
       <p className="text-sm text-muted">Here is how you both are, {dayLabel === "Today" || dayLabel === "Yesterday" ? dayLabel.toLowerCase() : dayLabel}.</p>
     </div>
   );

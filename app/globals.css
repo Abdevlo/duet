@@ -76,3 +76,36 @@ input[type="range"].slider::-moz-range-thumb { width: 14px; height: 14px; border
   box-shadow: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
 }
 .neu:disabled { box-shadow: none; }
+
+/* The check-in is themed by time of day: <html data-part> is set while it is open. */
+html[data-part="morning"] {
+  --color-cream: #fff1e4;
+  --color-paper: #fffaf4;
+  --color-line: #f5dfca;
+}
+html[data-part="morning"] body {
+  background: radial-gradient(circle at 85% -5%, #ffd36e 0 7rem, rgb(255 211 110 / 0.35) 12rem, transparent 22rem), linear-gradient(#ffe1cc, #fff1e4 60%) fixed;
+}
+html[data-part="night"] {
+  color-scheme: dark;
+  --color-cream: #2b2150;
+  --color-paper: #342960;
+  --color-line: #4a3d7d;
+  --color-ink: #f6f1ff;
+  --color-muted: #bdb1dd;
+  --color-plum: #7a5bc4;
+  --color-lilac: #3d3070;
+  --color-sun: #4a3a55;
+  --color-mint: #264553;
+  --color-peach: #55324f;
+}
+html[data-part="night"] body {
+  background:
+    radial-gradient(circle at 12% 18%, #fff 0 1.5px, transparent 2px), radial-gradient(circle at 78% 9%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 62% 32%, rgb(255 255 255 / 0.7) 0 1px, transparent 2px), radial-gradient(circle at 30% 55%, rgb(255 255 255 / 0.6) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 90% 70%, rgb(255 255 255 / 0.6) 0 1px, transparent 2px), radial-gradient(circle at 45% 85%, rgb(255 255 255 / 0.5) 0 1px, transparent 2px),
+    linear-gradient(#140f2e, #261c4d 70%) fixed;
+}
+html[data-part="night"] .bg-white { background-color: var(--color-paper); }
+html[data-part="night"] .neu { --neu-dark: rgb(0 0 0 / 0.4); --neu-light: rgb(255 255 255 / 0.06); }
+html[data-part="night"] :is(aside, nav > div) { border-color: var(--color-line); }

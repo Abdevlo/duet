@@ -16,7 +16,7 @@ const Save = z.object({
   note: note.optional(),
   privateNote: note.optional(),
   data: z.object({
-    moods: z.object({ morning: rating.optional(), afternoon: rating.optional(), night: rating.optional() }).optional(),
+    moods: z.object({ morning: rating.optional(), night: rating.optional() }).optional(),
     symptoms: ids(SYMPTOMS).optional(),
     flow: z.number().int().min(0).max(4).optional(),
     pain: z.number().int().min(0).max(10).optional(),
