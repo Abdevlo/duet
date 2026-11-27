@@ -11,6 +11,7 @@ import { CRAVINGS, FLOW, MOOD_TIMES, SUPPORT_NEEDS, SUPPORT_OFFERS, SYMPTOMS, ty
 import type { Checkin, CheckinData } from "@/lib/types";
 import { MoodFace } from "@/components/ui/mood-face";
 import { PrivateBadge } from "./fields";
+import { Sky } from "./sky";
 
 type Values = CheckinData & { energy?: number; note?: string; privateNote?: string };
 export type HerContext = {
@@ -276,6 +277,8 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
   };
 
   const tabs = (
+    <>
+    <Sky key={part} part={part} />
     <div role="radiogroup" aria-label="Which check-in" className="mb-4 flex justify-center gap-3">
       {MOOD_TIMES.map((t, i) => {
         const PartIcon = t.id === "morning" ? IconSunHigh : IconMoonStars;
@@ -291,6 +294,7 @@ export function CheckinFlow({ date, dayLabel, now, role, partner, shareDetails, 
         );
       })}
     </div>
+    </>
   );
 
   if (view !== "form") {

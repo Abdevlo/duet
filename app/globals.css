@@ -84,7 +84,7 @@ html[data-part="morning"] {
   --color-line: #f5dfca;
 }
 html[data-part="morning"] body {
-  background: radial-gradient(circle at 85% -5%, #ffd36e 0 7rem, rgb(255 211 110 / 0.35) 12rem, transparent 22rem), linear-gradient(#ffe1cc, #fff1e4 60%) fixed;
+  background: linear-gradient(#ffdcc4, #fff1e4 60%) fixed;
 }
 html[data-part="night"] {
   color-scheme: dark;
@@ -109,3 +109,23 @@ html[data-part="night"] body {
 html[data-part="night"] .bg-white { background-color: var(--color-paper); }
 html[data-part="night"] .neu { --neu-dark: rgb(0 0 0 / 0.4); --neu-light: rgb(255 255 255 / 0.06); }
 html[data-part="night"] :is(aside, nav > div) { border-color: var(--color-line); }
+
+/* Moving parts of the check-in sky (components/checkin/sky.tsx). */
+.sky-spin { animation: sky-spin 40s linear infinite; }
+.sky-sun { animation: sky-rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.sky-moon { animation: sky-rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both, sky-bob 8s ease-in-out 1.4s infinite; filter: drop-shadow(0 0 22px rgb(251 233 166 / 0.55)); }
+.sky-drift { animation: sky-drift linear infinite both; }
+.sky-wind { animation: sky-wind linear infinite; }
+.sky-twinkle { animation: sky-twinkle 2.8s ease-in-out infinite; }
+.sky-shoot { animation: sky-shoot 9s ease-in infinite; }
+@keyframes sky-spin { to { transform: rotate(360deg) } }
+@keyframes sky-rise { from { opacity: 0; transform: translateY(60px) } to { opacity: 1; transform: none } }
+@keyframes sky-bob { 50% { transform: translateY(-8px) rotate(-5deg) } }
+@keyframes sky-drift { from { transform: translateX(-14rem) } to { transform: translateX(100vw) } }
+@keyframes sky-wind { 0% { transform: translateX(-12rem); opacity: 0 } 15% { opacity: 0.7 } 45% { opacity: 0.7 } 60%, 100% { transform: translateX(100vw); opacity: 0 } }
+@keyframes sky-twinkle { 50% { opacity: 0.2; transform: scale(0.6) } }
+@keyframes sky-shoot { 0% { transform: rotate(-35deg) translateX(0); opacity: 0 } 2% { opacity: 1 } 12%, 100% { transform: rotate(-35deg) translateX(-60vmax); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  .sky * { animation: none !important; }
+  .sky-drift { transform: translateX(10vw); }
+}
