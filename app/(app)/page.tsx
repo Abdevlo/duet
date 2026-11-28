@@ -54,9 +54,13 @@ export default async function Dashboard() {
       <PageHeader
         eyebrow={formatDate(today, { weekday: "long", day: "numeric", month: "long" })}
         title={`Hi, ${me.name}`}
-        action={<div className="flex shrink-0 -space-x-3"><Avatar user={publicUser(me)} /><Avatar user={publicUser(partner)} /></div>}
+        action={
+          <div className="flex shrink-0 flex-col items-end gap-2">
+            <Clock />
+            <div className="flex -space-x-3"><Avatar user={publicUser(me)} /><Avatar user={publicUser(partner)} /></div>
+          </div>
+        }
       />
-      <Clock />
       {note && <NotePreview note={note} unread={unread} partnerName={partner.name} />}
       <CycleRing model={model} periods={plainPeriods} role={me.role} herName={her.name}
         personal={me.role === "her" ? care?.her ?? null : care?.him ?? null} askPet={me.role === "her" && !care ? pet : null} />
