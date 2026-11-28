@@ -11,6 +11,7 @@ import { Recap } from "@/components/dashboard/recap";
 import { UpcomingReminders } from "@/components/dashboard/reminders";
 import { Support } from "@/components/dashboard/support";
 import { Avatar, PageHeader } from "@/components/ui/display";
+import { batteryLevel } from "@/lib/battery";
 import { careMessage } from "@/lib/care-message";
 import { getCheckins, getContext, getCycle, getDoneReminderIds, getReminders, getUnreadCount } from "@/lib/data";
 import { addDays, formatDate, relativeDay } from "@/lib/dates";
@@ -63,7 +64,7 @@ export default async function Dashboard() {
       />
       {note && <NotePreview note={note} unread={unread} partnerName={partner.name} />}
       <CycleRing model={model} periods={plainPeriods} role={me.role} herName={her.name}
-        personal={me.role === "her" ? care?.her ?? null : care?.him ?? null} askPet={me.role === "her" && !care ? pet : null} />
+        personal={me.role === "her" ? care?.her ?? null : care?.him ?? null} askPet={me.role === "her" && !care ? pet : null} battery={batteryLevel(visible)} />
       {cycle && <PhaseTimeline segments={cycle.segments} length={cycle.days.length} todayDay={Math.min(model.cycleDay!, cycle.days.length)} />}
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
         <div className="min-w-0 space-y-4 lg:space-y-5">

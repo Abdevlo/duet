@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { PHASES, type Role } from "@/lib/constants";
 import type { CycleModel, Period } from "@/lib/cycle";
 import { formatDate, relativeDay } from "@/lib/dates";
+import { Battery } from "./battery";
 import { currentCycle } from "./cycle-days";
 
 const SIZE = 320;
@@ -41,9 +42,11 @@ type Props = {
   personal: string | null;
   /** set when she hasn't checked in yet: what to call her while asking */
   askPet: string | null;
+  /** her battery today, 0-100, or null before a check-in */
+  battery: number | null;
 };
 
-export function CycleRing({ model, periods, role, herName, personal, askPet }: Props) {
+export function CycleRing({ model, periods, role, herName, personal, askPet, battery }: Props) {
   const [picked, setPicked] = useState<number | null>(null); // null follows today across refreshes
   const svg = useRef<SVGSVGElement>(null);
   const dragging = useRef(false);
@@ -165,17 +168,18 @@ export function CycleRing({ model, periods, role, herName, personal, askPet }: P
               <motion.div key={isToday ? "today" : selected} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.12 }}>
                 {isToday ? (
                   <>
-                    <p className="font-display text-3xl sm:text-4xl">{head.big}</p>
-                    <p className="text-sm font-medium text-muted">{head.small}</p>
+                    <div className="flex justify-center"><Battery level={battery} name={herName} /></div>
+                    <p className="font-display text-4xl leading-tight sm:text-5xl">{head.big}</p>
+                    <p className="text-base font-medium text-muted sm:text-lg">{head.small}</p>
                   </>
                 ) : (
                   <>
-                    <p className="font-display text-xl">{formatDate(info.date)}</p>
-                    <p className="text-sm font-medium text-muted">Cycle day {selected}</p>
+                    <p className="font-display text-3xl sm:text-4xl">{formatDate(info.date)}</p>
+                    <p className="text-base font-medium text-muted">Cycle day {selected}</p>
                   </>
                 )}
                 {phase && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: phase.soft }}>
+                  <p className="mt-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-sm font-semibold whitespace-nowrap" style={{ background: phase.soft }}>
                     <span className="size-2 rounded-full" style={{ background: phase.color }} />{phase.label}
                   </p>
                 )}
