@@ -3,6 +3,7 @@ import { IconDownload } from "@tabler/icons-react";
 import { CycleSettings } from "@/components/settings/cycle-settings";
 import { LookAndTime } from "@/components/settings/look-and-time";
 import { Notifications } from "@/components/settings/notifications";
+import { PetName } from "@/components/settings/pet-name";
 import { Privacy } from "@/components/settings/privacy";
 import { Profile } from "@/components/settings/profile";
 import { Account } from "@/components/settings/account";
@@ -24,6 +25,7 @@ export default async function SettingsPage() {
       <div className="grid items-start gap-5 lg:grid-cols-2">
         <div className="min-w-0 space-y-5">
           <Profile role={me.role} name={me.name} />
+          {me.role === "him" && <PetName petName={prefs.petName} partnerName={partner.name} />}
           <LookAndTime accent={prefs.accent} timezone={prefs.timezone} weekStartsMonday={prefs.weekStartsMonday} zones={zones} />
           {me.role === "her" && (
             <CycleSettings defaultCycle={prefs.defaultCycle} defaultPeriod={prefs.defaultPeriod} lutealLength={prefs.lutealLength} />

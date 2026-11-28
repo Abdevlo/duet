@@ -7,6 +7,8 @@ export type Prefs = {
   /** privacy: what the partner may see from my check-ins */
   shareDetails: boolean; // symptoms, flow, cravings, pain, sleep, stress etc.
   shareNotes: boolean;
+  /** him only: what he calls her in the daily message; empty means her name */
+  petName: string;
   /** her only */
   defaultCycle: number;
   defaultPeriod: number;
@@ -16,7 +18,7 @@ export type Prefs = {
 
 export const DEFAULT_PREFS: Prefs = {
   accent: "rose", timezone: "UTC", weekStartsMonday: true,
-  shareDetails: true, shareNotes: true, defaultCycle: 28, defaultPeriod: 5, lutealLength: 14, pushEnabled: false,
+  shareDetails: true, shareNotes: true, petName: "", defaultCycle: 28, defaultPeriod: 5, lutealLength: 14, pushEnabled: false,
 };
 
 export type User = { id: number; role: Role; username: string; name: string; prefs: Prefs };

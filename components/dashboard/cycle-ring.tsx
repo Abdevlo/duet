@@ -32,7 +32,18 @@ function headline(model: CycleModel) {
   return { big: String(model.daysUntilNext), small: `${plural(model.daysUntilNext!)} to period` };
 }
 
-export function CycleRing({ model, periods, role, herName }: { model: CycleModel; periods: Period[]; role: Role; herName: string }) {
+type Props = {
+  model: CycleModel;
+  periods: Period[];
+  role: Role;
+  herName: string;
+  /** today's message from her check-in, worded for this viewer */
+  personal: string | null;
+  /** set when she hasn't checked in yet: what to call her while asking */
+  askPet: string | null;
+};
+
+export function CycleRing({ model, periods, role, herName, personal, askPet }: Props) {
   const [picked, setPicked] = useState<number | null>(null); // null follows today across refreshes
   const svg = useRef<SVGSVGElement>(null);
   const dragging = useRef(false);
@@ -189,8 +200,17 @@ export function CycleRing({ model, periods, role, herName }: { model: CycleModel
         </div>
         {phase && (
           <div className="rounded-3xl p-4 transition-colors duration-500" style={{ background: phase.soft }}>
-            <p className="font-medium">{phase.blurb}</p>
-            <p className="mt-1 text-sm text-ink/75">{role === "her" ? phase.forHer : phase.forHim}</p>
+            {isToday && personal ? (
+              <p className="font-medium break-words">{personal}</p>
+            ) : (
+              <>
+                <p className="font-medium">{phase.blurb}</p>
+                <p className="mt-1 text-sm text-ink/75">{role === "her" ? phase.forHer : phase.forHim}</p>
+                {isToday && askPet && (
+                  <Link href="/checkin" className="mt-2 inline-block text-sm font-semibold text-accent">Tell me how you are, {askPet}</Link>
+                )}
+              </>
+            )}
           </div>
         )}
         <div className="flex flex-wrap gap-2 text-xs font-medium">

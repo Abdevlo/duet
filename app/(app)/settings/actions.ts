@@ -23,6 +23,16 @@ export async function saveProfile(input: unknown) {
   });
 }
 
+const PetName = z.object({ petName: z.string().trim().max(30, "Keep it under 30 characters.") });
+
+export async function savePetName(input: unknown) {
+  return action(PetName, input, async (data, me) => {
+    if (me.role !== "him") throw new UserError("Only he sets this.");
+    await patchPrefs(me.id, data);
+    return undefined;
+  });
+}
+
 const Preferences = z.object({
   accent: z.enum(Object.keys(ACCENTS) as [Accent, ...Accent[]]),
   timezone: z.string().max(64).refine(isTimezone, "That timezone isn't recognised."),
