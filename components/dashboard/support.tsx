@@ -5,10 +5,11 @@ import { IconCheck, IconPlus } from "@tabler/icons-react";
 import { toggleSupport } from "@/app/(app)/actions";
 import { Ring } from "@/components/ui/display";
 import { useAction } from "@/components/ui/providers";
-import { PHASES, type Role } from "@/lib/constants";
+import { PHASES } from "@/lib/constants";
 import type { Phase } from "@/lib/cycle";
 
-export function Support({ phase, role, partnerName, mine, theirs }: { phase: Phase; role: Role; partnerName: string; mine: string[]; theirs: string[] }) {
+/** Ideas for him to look after her. Only shown on his home screen. */
+export function Support({ phase, partnerName, mine, theirs }: { phase: Phase; partnerName: string; mine: string[]; theirs: string[] }) {
   const { run, pending } = useAction();
   const p = PHASES[phase];
   const covered = p.support.filter((s) => mine.includes(s.id) || theirs.includes(s.id)).length;
@@ -16,8 +17,8 @@ export function Support({ phase, role, partnerName, mine, theirs }: { phase: Pha
     <section aria-labelledby="support-title" className="panel">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h2 id="support-title" className="text-sm">{role === "him" ? "Show up for her" : "Care for today"}</h2>
-          <p className="text-sm text-muted">{role === "him" ? `Ideas for her ${p.label.toLowerCase()} days` : `Pick what you'll do, and see what ${partnerName} has planned`}</p>
+          <h2 id="support-title" className="text-sm">Show up for her</h2>
+          <p className="text-sm text-muted">Ideas for her {p.label.toLowerCase()} days</p>
         </div>
         <Ring value={covered / p.support.length} size={56} stroke={6} color={p.color} label={`${covered} of ${p.support.length} ideas picked`}>
           <span className="text-sm font-semibold">{covered}/{p.support.length}</span>

@@ -56,7 +56,7 @@ export default async function Dashboard() {
       {cycle && <PhaseTimeline segments={cycle.segments} length={cycle.days.length} todayDay={Math.min(model.cycleDay!, cycle.days.length)} />}
       <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
         <div className="min-w-0 space-y-4 lg:space-y-5">
-          {cycle && model.phase && <Support phase={model.phase} role={me.role} partnerName={partner.name} mine={picks(me.id)} theirs={picks(partner.id)} />}
+          {me.role === "him" && cycle && model.phase && <Support phase={model.phase} partnerName={partner.name} mine={picks(me.id)} theirs={picks(partner.id)} />}
           <Recap people={people} checkins={todays} meId={me.id} partnerHides={!partner.prefs.shareDetails} />
           {!note && <NotePreview note={null} unread={0} partnerName={partner.name} />}
         </div>
