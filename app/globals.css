@@ -159,3 +159,4 @@ html[data-part="night"] :is(aside, nav > div) { border-color: var(--color-line);
 @media (prefers-reduced-motion: reduce) {
   .batt-bob, .batt-rise, .batt-wave, .batt-wave-slow, .batt-bubble, .batt-blink, .batt-zz { animation: none !important; }
 }
+html[data-part="night"] .batt-liquid { opacity: 0.55; }
