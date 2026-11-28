@@ -141,3 +141,21 @@ html[data-part="night"] :is(aside, nav > div) { border-color: var(--color-line);
   .sky * { animation: none !important; }
   .sky-drift { transform: translateX(10vw); }
 }
+
+/* The battery character in the cycle ring (components/dashboard/battery.tsx). */
+.batt-bob { animation: batt-bob 4s ease-in-out infinite; }
+.batt-rise { animation: batt-rise 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.batt-wave { animation: batt-wave 2.6s linear infinite; }
+.batt-wave-slow { animation: batt-wave 4.2s linear infinite reverse; }
+.batt-bubble { opacity: 0; animation: batt-bubble 3.4s ease-in infinite; }
+.batt-blink { transform-box: fill-box; transform-origin: center; animation: batt-blink 4.5s infinite; }
+.batt-zz { animation: batt-zz 2.8s ease-in-out infinite; }
+@keyframes batt-bob { 50% { transform: translateY(-4px) } }
+@keyframes batt-rise { from { transform: translateY(110px) } }
+@keyframes batt-wave { to { transform: translateX(74px) } }
+@keyframes batt-bubble { 0% { opacity: 0; transform: none } 20% { opacity: 0.8 } 100% { opacity: 0; transform: translateY(var(--rise)) } }
+@keyframes batt-blink { 0%, 93%, 100% { transform: none } 96% { transform: scaleY(0.1) } }
+@keyframes batt-zz { 0%, 100% { opacity: 0.2; transform: none } 50% { opacity: 1; transform: translate(3px, -6px) } }
+@media (prefers-reduced-motion: reduce) {
+  .batt-bob, .batt-rise, .batt-wave, .batt-wave-slow, .batt-bubble, .batt-blink, .batt-zz { animation: none !important; }
+}

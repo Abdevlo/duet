@@ -27,10 +27,10 @@ const arc = (from: number, to: number) => {
 const plural = (n: number) => (n === 1 ? "day" : "days");
 
 function headline(model: CycleModel) {
-  if (model.onPeriod) return { big: `Day ${model.cycleDay}`, small: "of period" };
-  if (model.daysLate > 0) return { big: String(model.daysLate), small: `${plural(model.daysLate)} late` };
-  if (model.daysUntilNext === 0) return { big: "Today", small: "period expected" };
-  return { big: String(model.daysUntilNext), small: `${plural(model.daysUntilNext!)} to period` };
+  if (model.onPeriod) return `Day ${model.cycleDay} of period`;
+  if (model.daysLate > 0) return `${model.daysLate} ${plural(model.daysLate)} late`;
+  if (model.daysUntilNext === 0) return "Period expected today";
+  return `${model.daysUntilNext} ${plural(model.daysUntilNext!)} to period`;
 }
 
 type Props = {
@@ -169,8 +169,7 @@ export function CycleRing({ model, periods, role, herName, personal, askPet, bat
                 {isToday ? (
                   <>
                     <div className="flex justify-center"><Battery level={battery} name={herName} /></div>
-                    <p className="font-display text-4xl leading-tight sm:text-5xl">{head.big}</p>
-                    <p className="text-base font-medium text-muted sm:text-lg">{head.small}</p>
+                    <p className="font-display mt-1.5 text-lg whitespace-nowrap sm:text-xl">{head}</p>
                   </>
                 ) : (
                   <>
