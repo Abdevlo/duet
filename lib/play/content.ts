@@ -182,6 +182,116 @@ export const QUIZZES: Quiz[] = [
       ask("Old age looks like", "Gardening", "Still travelling", "Surrounded by family", "Books and long lunches"),
     ],
   },
+  {
+    id: "food", title: "Food moods", emoji: "🍜", blurb: "Cravings, orders and snack habits.", tint: "bg-sun",
+    questions: [
+      ask("The meal that fixes everything", "Rice and curry", "Kottu", "Pasta", "Fried chicken"),
+      ask("Spice level", "Bring the fire", "A proper kick", "Just a little", "None, please"),
+      ask("When we order, they usually", "Know instantly", "Take forever", "Say “you choose”", "Order, then want mine"),
+      ask("The dessert pick", "Ice cream", "Chocolate", "Cake", "Watalappan"),
+      ask("The midnight snack", "Instant noodles", "Biscuits", "Something sweet", "Nothing, just water"),
+      ask("In the kitchen they are", "The head chef", "The helper", "The taste tester", "The one who orders in"),
+    ],
+  },
+  {
+    id: "travel", title: "Wanderlust", emoji: "✈", blurb: "What kind of traveller are you?", tint: "bg-mint",
+    questions: [
+      ask("Packing happens", "A week early", "The night before", "An hour before", "Someone else does it"),
+      ask("The best way to get there", "Window seat on a plane", "Scenic train", "Road trip", "Whatever is fastest"),
+      ask("Where to stay", "Fancy hotel", "Cosy homestay", "Beach cabana", "Tent under the stars"),
+      ask("The first thing on arrival", "Find food", "Take photos", "Nap", "Go exploring"),
+      ask("The itinerary", "Planned by the hour", "A loose list", "Pure vibes", "Whatever you want"),
+      ask("The must-bring souvenir", "Photos", "Local snacks", "Something to wear", "A small keepsake"),
+    ],
+  },
+  {
+    id: "texting", title: "Texting habits", emoji: "💬", blurb: "How you really are on your phone.", tint: "bg-lilac",
+    questions: [
+      ask("Reply speed", "Instant", "Within the hour", "Whenever I see it", "Replies in my head only"),
+      ask("The favourite way to talk", "Voice call", "Video call", "Voice notes", "Long texts"),
+      ask("When upset, the texts get", "Very short", "Very long", "Full of dots", "Completely silent"),
+      ask("The most used reaction", "Heart", "Laughing", "Crying", "Thumbs up"),
+      ask("Good morning messages are", "Essential", "Sweet when they happen", "Usually sent late", "Replaced by memes"),
+      ask("Before sleeping", "Call until we drop", "A sweet goodnight", "One last meme", "Falls asleep mid-chat"),
+    ],
+  },
+  {
+    id: "date-style", title: "Date style", emoji: "💘", blurb: "The date that wins every time.", tint: "bg-peach",
+    questions: [
+      ask("The ideal date", "Candlelit dinner", "Street food walk", "Movie night", "An adventure"),
+      ask("Who should plan it", "Me", "You", "Both of us", "Nobody, go with the flow"),
+      ask("The dress code", "Dressed up", "Smart casual", "Comfy as possible", "Matching outfits"),
+      ask("The best time of day", "Breakfast", "Afternoon", "Sunset", "Late night"),
+      ask("The photo situation", "A hundred photos", "One good one", "Candids only", "Forgets completely"),
+      ask("The date ends with", "Dessert", "A long walk", "A long drive", "Not wanting to go home"),
+    ],
+  },
+  {
+    id: "silly", title: "Silly side", emoji: "😂", blurb: "The goofy stuff only you two see.", tint: "bg-sun",
+    questions: [
+      ask("In a zombie apocalypse they", "Lead the survivors", "Hoard the snacks", "Hide very well", "Befriend a zombie"),
+      ask("The secret talent", "Dramatic acting", "Impressions", "Terrible dancing, proudly", "Winning every argument"),
+      ask("Sees a street dog and", "Stops to pet it", "Names it", "Takes a photo", "Keeps a safe distance"),
+      ask("When they're hungry they become", "Grumpy", "Silent", "Dramatic", "Weirdly sleepy"),
+      ask("As an animal they'd be", "A cat", "A puppy", "A panda", "An owl"),
+      ask("Their karaoke energy", "Grabs the mic first", "Duets only", "Needs convincing", "Films everyone else"),
+    ],
+  },
+  {
+    id: "bedtime", title: "Night owls", emoji: "🌙", blurb: "Sleep, dreams and bedtime rituals.", tint: "bg-lilac",
+    questions: [
+      ask("Bedtime is usually", "Before 10", "Around 11", "After midnight", "What bedtime?"),
+      ask("The last thing before sleep", "Scrolling", "Talking to you", "A show", "Lights out, done"),
+      ask("The sleeping style", "Curled up", "Starfish", "Hugging a pillow", "Moves all night"),
+      ask("Mornings begin with", "The first alarm", "Five snoozes", "Checking the phone", "Someone waking me"),
+      ask("The room should be", "Freezing cold", "Cool with a blanket", "Warm and cosy", "Just a fan on"),
+      ask("Can't sleep, so", "Messages you", "Raids the kitchen", "Watches something", "Overthinks everything"),
+    ],
+  },
+  {
+    id: "gifts", title: "Gift radar", emoji: "💎", blurb: "Find the present that lands.", tint: "bg-peach",
+    questions: [
+      ask("The best kind of gift", "Handmade", "Something useful", "Something sparkly", "An experience"),
+      ask("Surprises are", "The best thing ever", "Nice if small", "Stressful", "Guessed in advance anyway"),
+      ask("Flowers are", "Always welcome", "For special days", "Nice, but snacks are better", "Not really their thing"),
+      ask("The wrapping", "Matters a lot", "A cute bag is enough", "Gets ripped apart", "Is saved forever"),
+      ask("A gift for no reason should be", "Food", "A note", "Something to wear", "Something tiny and cute"),
+      ask("Wishlist behaviour", "Drops obvious hints", "Sends the link", "Says “nothing”", "Expects mind reading"),
+    ],
+  },
+  {
+    id: "rather", title: "Would you rather", emoji: "🔮", blurb: "Pick one. No “both” allowed.", tint: "bg-mint",
+    questions: [
+      ask("Would rather have", "A beach day", "A hill country escape", "A city night", "A day in bed"),
+      ask("Would rather give up", "Chocolate", "Social media", "Films", "Music"),
+      ask("Would rather be able to", "Fly", "Read minds", "Teleport", "Stop time"),
+      ask("Would rather receive", "A love letter", "A surprise visit", "A playlist", "A home-cooked meal"),
+      ask("Would rather live", "In a tiny flat by the sea", "In a big house inland", "In a high-rise", "On a quiet farm"),
+      ask("Would rather relive", "Our first chat", "Our first date", "Our funniest day", "Our best trip or outing"),
+    ],
+  },
+  {
+    id: "home", title: "Our home", emoji: "🛋", blurb: "How you'd run a place together.", tint: "bg-sun",
+    questions: [
+      ask("The favourite spot would be", "The sofa", "The bed", "The kitchen", "The balcony"),
+      ask("The chore they'd happily take", "Cooking", "Dishes", "Laundry", "Tidying"),
+      ask("The chore they'd dodge", "Cooking", "Dishes", "Laundry", "Bathroom cleaning"),
+      ask("The decor style", "Clean and minimal", "Warm and cosy", "Colourful", "Plants everywhere"),
+      ask("The TV remote belongs to", "Me", "You", "Whoever grabs it", "We argue, then sleep"),
+      ask("The first thing to buy", "A great bed", "A big TV", "A coffee or tea corner", "A pet bed"),
+    ],
+  },
+  {
+    id: "celebrate", title: "Celebrations", emoji: "🎉", blurb: "Birthdays, wins and special days.", tint: "bg-lilac",
+    questions: [
+      ask("The ideal birthday", "A big party", "Dinner for two", "Family day", "A quiet day off"),
+      ask("The midnight wish", "Absolutely required", "Nice to have", "Morning is fine", "Just don't forget"),
+      ask("Good news gets shared", "That very second", "In person", "After it's certain", "With a dramatic build-up"),
+      ask("The cake flavour", "Chocolate", "Vanilla", "Red velvet", "Fruit"),
+      ask("Anniversaries should be", "A grand surprise", "A tradition we repeat", "Something new each time", "Simple and together"),
+      ask("Being sung to in public", "Loves it", "Secretly enjoys it", "Wants to disappear", "Sings along"),
+    ],
+  },
 ];
 
 export const getQuiz = (id: string) => QUIZZES.find((x) => x.id === id);
